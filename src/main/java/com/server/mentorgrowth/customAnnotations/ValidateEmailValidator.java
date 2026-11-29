@@ -5,7 +5,8 @@ import jakarta.validation.ConstraintValidatorContext;
 
 public class ValidateEmailValidator implements ConstraintValidator<ValidateEmail, String> {
     private static final String EMAIL_PATTERN =
-            "^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\\.[a-zA-Z]{2,6}$";
+            "^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9-]{4,10})\\.[a-zA-Z]{2,6}$";
+
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
