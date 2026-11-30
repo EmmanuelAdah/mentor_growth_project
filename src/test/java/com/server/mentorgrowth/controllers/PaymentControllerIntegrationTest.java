@@ -3,7 +3,7 @@ package com.server.mentorgrowth.controllers;
 import com.server.mentorgrowth.dtos.response.InitiatePaymentResponse;
 import com.server.mentorgrowth.dtos.response.PaymentResponse;
 import com.server.mentorgrowth.enums.Role;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.services.PaystackWebhookService;
 import com.server.mentorgrowth.services.interfaces.PaymentService;
 import org.junit.jupiter.api.AfterEach;

@@ -1,6 +1,6 @@
 package com.server.mentorgrowth.repositories;
 
-import com.server.mentorgrowth.models.Payment;
+import com.server.mentorgrowth.entities.Payment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

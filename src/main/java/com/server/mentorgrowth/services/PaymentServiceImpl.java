@@ -6,17 +6,18 @@ import com.server.mentorgrowth.dtos.requests.VerifyPaymentRequest;
 import com.server.mentorgrowth.dtos.response.InitiatePaymentResponse;
 import com.server.mentorgrowth.dtos.response.PaymentResponse;
 import com.server.mentorgrowth.exceptions.*;
-import com.server.mentorgrowth.models.Payment;
+import com.server.mentorgrowth.entities.Payment;
 import com.server.mentorgrowth.enums.Role;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.repositories.PaymentRepository;
 import com.server.mentorgrowth.services.interfaces.PaymentService;
 import com.server.mentorgrowth.utils.Mapper;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,9 @@ import tools.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 import static com.server.mentorgrowth.utils.Mapper.mapPayment;
 
 @Slf4j
@@ -36,7 +40,7 @@ public class PaymentServiceImpl implements PaymentService {
     private final WebClient webClient;
     private final UserServiceImpl userService;
     private final PaymentRepository paymentRepository;
-    private final RabbitTemplate rabbitTemplate;
+    private final KafkaTemplate<String, NotificationRequest> kafkaTemplate;
     private final RedisTemplate<String, Object> redisTemplate;
     private final ModelMapper modelMapper;
     private final PdfGeneratorService pdfGeneratorService;
@@ -47,20 +51,31 @@ public class PaymentServiceImpl implements PaymentService {
     @Value("${paystack.uri}")
     private String baseUri;
 
-    @Value("${rabbitmq.exchange.name}")
-    private String exchangeName;
-
-    @Value("${rabbitmq.routing.key}")
-    private String routingKey;
+    @Value("${kafka.topic.notifications}")
+    private String notificationTopic;
 
     @Override
     @Transactional
     public InitiatePaymentResponse createPayment(PaymentRequest request, String currentUserId) {
         log.info("Initiating payment for mentee: {} and mentor: {}", currentUserId, request.getMentorId());
 
-        User mentee = userService.getUserById(currentUserId);
-        User mentor = userService.getUserById(request.getMentorId());
-        if (mentee.getRole() != Role.ROLE_MENTEE || mentor.getRole() != Role.ROLE_MENTOR) {
+        List<User> users = userService.findUsersByIds(
+                List.of(currentUserId, request.getMentorId())
+        );
+
+        Map<String, User> usersById = users.stream()
+                .collect(Collectors.toMap(User::getId, Function.identity()));
+
+        User mentee = usersById.get(currentUserId);
+        User mentor = usersById.get(request.getMentorId());
+
+        if (mentee == null || mentor == null) {
+            throw new EntityNotFoundException("Mentee or mentor not found");
+        }
+
+        if (mentee.getRole() != Role.ROLE_MENTEE ||
+                mentor.getRole() != Role.ROLE_MENTOR) {
+
             throw new AccessDeniedException("Only a mentee can pay a mentor");
         }
 
@@ -116,7 +131,7 @@ public class PaymentServiceImpl implements PaymentService {
         Payment payment = paymentRepository.save(existingPayment);
 
         if ("success".equalsIgnoreCase(paymentStatus)) {
-            notifyUsers(payment);
+            publishNotification(payment);
         }
         return mapPayment(payment);
     }
@@ -147,12 +162,12 @@ public class PaymentServiceImpl implements PaymentService {
         }
 
         payment.setStatus("success");
-        Payment saved = paymentRepository.save(payment);
+        Payment savedPayment = paymentRepository.save(payment);
 
-        notifyUsers(saved);
+        publishNotification(savedPayment);
     }
 
-    private void notifyUsers(Payment payment) {
+    private void publishNotification(Payment payment) {
         String message = String.format(
                 "You have received a payment of %s %.2f from %s for your services.",
                 payment.getCurrency(),
@@ -164,7 +179,7 @@ public class PaymentServiceImpl implements PaymentService {
                 .title("Payment Received")
                 .message(message)
                 .build();
-        rabbitTemplate.convertAndSend(exchangeName, routingKey, notificationRequest);
+        kafkaTemplate.send(notificationTopic, notificationRequest.getUserId(), notificationRequest);
     }
 
     private String getPaymentStatus(String verificationDetails, Payment payment) {

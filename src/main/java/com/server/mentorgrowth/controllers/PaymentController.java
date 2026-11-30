@@ -6,7 +6,7 @@ import com.server.mentorgrowth.dtos.response.InitiatePaymentResponse;
 import com.server.mentorgrowth.dtos.response.PaymentResponse;
 import com.server.mentorgrowth.services.interfaces.PaymentService;
 import com.server.mentorgrowth.services.PaystackWebhookService;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,7 +50,7 @@ public class PaymentController {
         return ResponseEntity.ok(paymentService.findById(id, user.getId()));
     }
 
-    @GetMapping("/user")
+    @GetMapping
     public ResponseEntity<List<PaymentResponse>> findByUserId(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(paymentService.findByUserId(user.getId()));
     }
