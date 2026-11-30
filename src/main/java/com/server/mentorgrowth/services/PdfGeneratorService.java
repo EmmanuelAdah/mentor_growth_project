@@ -1,7 +1,7 @@
 package com.server.mentorgrowth.services;
 
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
-import com.server.mentorgrowth.models.Payment;
+import com.server.mentorgrowth.entities.Payment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
