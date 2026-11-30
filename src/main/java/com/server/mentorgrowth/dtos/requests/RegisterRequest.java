@@ -1,6 +1,7 @@
 package com.server.mentorgrowth.dtos.requests;
 
 import com.server.mentorgrowth.customAnnotations.ValidateEmail;
+import com.server.mentorgrowth.customAnnotations.ValidateName;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
@@ -10,9 +11,11 @@ import lombok.*;
 @AllArgsConstructor
 public class RegisterRequest {
     @NotBlank
+    @ValidateName
     private String firstName;
 
     @NotBlank
+    @ValidateName
     private String lastName;
 
     @NotBlank
