@@ -3,7 +3,7 @@ package com.server.mentorgrowth.services;
 import com.server.mentorgrowth.dtos.requests.LoginRequest;
 import com.server.mentorgrowth.dtos.requests.RegisterRequest;
 import com.server.mentorgrowth.dtos.response.AuthResult;
-import com.server.mentorgrowth.dtos.response.UserAuthResponse;
+import com.server.mentorgrowth.dtos.response.AuthResponse;
 import com.server.mentorgrowth.exceptions.InvalidCredentialsException;
 import com.server.mentorgrowth.exceptions.UserAlreadyExistException;
 import com.server.mentorgrowth.entities.Mentee;
@@ -71,9 +71,9 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
-    private UserAuthResponse response(User user) {
+    private AuthResponse response(User user) {
 
-        return UserAuthResponse.builder()
+        return AuthResponse.builder()
                 .id(user.getId())
                 .email(user.getEmail())
                 .name(user.getFirstName() + " " + user.getLastName())

@@ -5,7 +5,7 @@ import com.server.mentorgrowth.utils.JwtProperties;
 import com.server.mentorgrowth.dtos.requests.LoginRequest;
 import com.server.mentorgrowth.dtos.requests.RegisterRequest;
 import com.server.mentorgrowth.dtos.response.AuthResult;
-import com.server.mentorgrowth.dtos.response.UserAuthResponse;
+import com.server.mentorgrowth.dtos.response.AuthResponse;
 import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.enums.Role;
 import com.server.mentorgrowth.exceptions.InvalidCredentialsException;
@@ -101,7 +101,7 @@ class AuthServiceImplTest {
         assertEquals("access-token", result.accessToken());
         assertEquals("refresh-token", result.refreshToken());
 
-        UserAuthResponse response = result.user();
+        AuthResponse response = result.user();
 
         assertNotNull(response);
         assertEquals(user.getId(), response.id());

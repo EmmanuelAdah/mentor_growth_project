@@ -3,7 +3,7 @@ package com.server.mentorgrowth.controllers;
 import com.server.mentorgrowth.dtos.requests.LoginRequest;
 import com.server.mentorgrowth.dtos.requests.RegisterRequest;
 import com.server.mentorgrowth.dtos.response.AuthResult;
-import com.server.mentorgrowth.dtos.response.UserAuthResponse;
+import com.server.mentorgrowth.dtos.response.AuthResponse;
 import com.server.mentorgrowth.exceptions.ServerConnectionException;
 import com.server.mentorgrowth.services.AuthServiceImpl;
 import com.server.mentorgrowth.utils.CookieUtils;
@@ -27,8 +27,8 @@ public class AuthController {
     private final JwtProperties jwtProperties;
 
     @PostMapping("/register")
-    public ResponseEntity<UserAuthResponse> createUser(@Valid @RequestBody RegisterRequest request,
-                                                       HttpServletResponse httpServletResponse) {
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request,
+                                                   HttpServletResponse httpServletResponse) {
         AuthResult authResult = authServiceImpl.register(request);
 
         CookieUtils.setAuthCookies(httpServletResponse,
@@ -42,8 +42,8 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserAuthResponse> userLogin(@Valid @RequestBody LoginRequest request,
-                                                      HttpServletResponse httpServletResponse) {
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request,
+                                                  HttpServletResponse httpServletResponse) {
         AuthResult authResult = authServiceImpl.login(request);
 
         CookieUtils.setAuthCookies(httpServletResponse,
@@ -66,8 +66,8 @@ public class AuthController {
     }
 
     @GetMapping("/google/oauth2/authenticated")
-    public ResponseEntity<UserAuthResponse> googleAuth(OAuth2AuthenticationToken authToken,
-                                                       HttpServletResponse httpServletResponse) {
+    public ResponseEntity<AuthResponse> googleAuth(OAuth2AuthenticationToken authToken,
+                                                   HttpServletResponse httpServletResponse) {
         OAuth2User oAuth2User = authToken.getPrincipal();
         String email = Objects.requireNonNull(oAuth2User).getAttribute("email");
         String name = Objects.requireNonNull(oAuth2User.getAttribute("name"));

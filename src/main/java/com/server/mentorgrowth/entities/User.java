@@ -1,6 +1,7 @@
-package com.server.mentorgrowth.enums;
+package com.server.mentorgrowth.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.server.mentorgrowth.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

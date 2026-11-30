@@ -4,7 +4,7 @@ import lombok.Builder;
 
 @Builder
 public record AuthResult(
-        UserAuthResponse user,
+        AuthResponse user,
         String accessToken,
         String refreshToken
 ) {}

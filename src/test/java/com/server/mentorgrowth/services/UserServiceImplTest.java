@@ -5,7 +5,7 @@ import com.cloudinary.Uploader;
 import com.server.mentorgrowth.dtos.response.UserResponse;
 import com.server.mentorgrowth.exceptions.UserNotFoundException;
 import com.server.mentorgrowth.enums.Role;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
