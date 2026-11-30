@@ -1,11 +1,10 @@
-package com.server.mentorgrowth.models;
+package com.server.mentorgrowth.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
 @Data
