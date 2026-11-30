@@ -4,7 +4,7 @@ import com.server.mentorgrowth.dtos.requests.MentorshipRequest;
 import com.server.mentorgrowth.dtos.requests.SetGoalsRequest;
 import com.server.mentorgrowth.dtos.response.MentorshipResponse;
 import com.server.mentorgrowth.services.interfaces.MentorshipService;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 public class MentorshipController {
     private final MentorshipService mentorshipService;
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<MentorshipResponse> createMentorship(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody MentorshipRequest request) {
