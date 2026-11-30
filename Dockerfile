@@ -1,7 +1,7 @@
 # =========================
 # Stage 1: Build
 # =========================
-FROM eclipse-temurin:25-jdk-noble AS builder
+FROM eclipse-temurin:21-jdk-noble AS builder
 WORKDIR /app
 
 COPY mvnw .
@@ -17,7 +17,7 @@ RUN ./mvnw clean package -DskipTests
 # =========================
 # Stage 2: Runtime
 # =========================
-FROM eclipse-temurin:25-jdk-noble
+FROM eclipse-temurin:21-jdk-noble
 
 WORKDIR /app
 
