@@ -5,14 +5,14 @@ import com.server.mentorgrowth.dtos.response.NotificationResponse;
 import com.server.mentorgrowth.exceptions.DeleteNotificationException;
 import com.server.mentorgrowth.exceptions.NotificationNotFoundException;
 import com.server.mentorgrowth.exceptions.UserNotFoundException;
-import com.server.mentorgrowth.models.Notification;
+import com.server.mentorgrowth.entities.Notification;
 import com.server.mentorgrowth.repositories.NotificationRepository;
 import com.server.mentorgrowth.services.interfaces.NotificationService;
 import org.jspecify.annotations.Nullable;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Objects;
@@ -34,7 +34,7 @@ public class NotificationServiceImpl implements NotificationService {
         this.userServiceImpl = userService;
     }
 
-    @RabbitListener(queues = "${rabbitmq.queue.name}")
+    @KafkaListener(topics = "${kafka.topic.notifications}", groupId = "${spring.kafka.consumer.group-id}")
     public void notifyUser(NotificationRequest request) {
         logger.info("Received notification request: {}", request);
         Boolean isExistingUser = userServiceImpl.existById(request.getUserId());

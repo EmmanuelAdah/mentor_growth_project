@@ -2,7 +2,7 @@ package com.server.mentorgrowth.controllers;
 
 import com.server.mentorgrowth.dtos.response.NotificationResponse;
 import com.server.mentorgrowth.services.NotificationServiceImpl;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,19 +16,19 @@ import java.util.List;
 public class NotificationController {
     private final NotificationServiceImpl notificationService;
 
-    @GetMapping("/get")
+    @GetMapping
     public ResponseEntity<List<NotificationResponse>> getNotifications(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(notificationService.findByUserId(user.getId()));
     }
 
-    @GetMapping("/find/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<NotificationResponse> findById(
             @PathVariable String id,
             @AuthenticationPrincipal User user) {
         return ResponseEntity.ok(notificationService.findById(id, user.getId()));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public void deleteById(@PathVariable String id, @AuthenticationPrincipal User user){
         notificationService.deleteById(id, user.getId());
     }
