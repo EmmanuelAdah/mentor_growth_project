@@ -411,13 +411,11 @@ Contributions are welcome.
 4. Push to your branch
 5. Submit a pull request
 
----
 # Author
 
-**Emmanuel Adah**
-**Ayomide Olajesu**
+**Emmanuel Adah**<br>
+**Ayomide Olajesu**<br>
 **Damilare Adeiga**
----
 
 Backend Engineer specializing in scalable backend systems, distributed architecture, and secure API design.
 
