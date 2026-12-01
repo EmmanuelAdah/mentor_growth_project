@@ -1,8 +1,8 @@
 package com.server.mentorgrowth.configs;
 
 import com.server.mentorgrowth.dtos.response.*;
-import com.server.mentorgrowth.enums.User;
-import com.server.mentorgrowth.models.*;
+import com.server.mentorgrowth.entities.User;
+import com.server.mentorgrowth.entities.*;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.context.annotation.Bean;

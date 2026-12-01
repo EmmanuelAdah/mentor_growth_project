@@ -1,6 +1,6 @@
 package com.server.mentorgrowth.repositories;
 
-import com.server.mentorgrowth.models.Notification;
+import com.server.mentorgrowth.entities.Notification;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.repository.JpaRepository;
 

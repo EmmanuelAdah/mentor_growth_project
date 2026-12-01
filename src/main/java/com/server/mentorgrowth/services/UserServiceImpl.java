@@ -4,7 +4,7 @@ import com.cloudinary.Cloudinary;
 import com.server.mentorgrowth.dtos.response.UserResponse;
 import com.server.mentorgrowth.exceptions.UserNotFoundException;
 import com.server.mentorgrowth.enums.Role;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.repositories.UserRepository;
 import com.server.mentorgrowth.services.interfaces.UserService;
 import jakarta.validation.constraints.NotBlank;
@@ -92,6 +92,11 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("Image upload failed");
         }
         return modelMapper.map(userRepository.save(user), UserResponse.class);
+    }
+
+    @Override
+    public List<User> findUsersByIds(List<String> userIds) {
+        return userRepository.findUsersByIds(userIds);
     }
 
     @Override

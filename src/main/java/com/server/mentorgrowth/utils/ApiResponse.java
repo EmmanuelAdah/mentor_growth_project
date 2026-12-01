@@ -3,7 +3,9 @@ package com.server.mentorgrowth.utils;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+
 import java.time.LocalDateTime;
+import static java.time.LocalDateTime.now;
 
 @Builder
 @Getter
@@ -19,7 +21,7 @@ public class ApiResponse<T> {
                 .success(true)
                 .message(message)
                 .data(data)
-                .timestamp(LocalDateTime.now())
+                .timestamp(now())
                 .build();
     }
 
@@ -28,7 +30,7 @@ public class ApiResponse<T> {
                 .success(false)
                 .message(message)
                 .data(null)
-                .timestamp(LocalDateTime.now())
+                .timestamp(now())
                 .build();
     }
 
@@ -37,7 +39,7 @@ public class ApiResponse<T> {
                 .success(false)
                 .message(message)
                 .data(data)
-                .timestamp(LocalDateTime.now())
+                .timestamp(now())
                 .build();
     }
 }

@@ -1,45 +1,46 @@
-package com.server.mentorgrowth.models;
+package com.server.mentorgrowth.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
-@Entity
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-@Table(name = "session")
+@Entity
 @EntityListeners(AuditingEntityListener.class)
-public class Session {
+public class Goal {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "mentorship_id")
+    @JoinColumn(name = "mentorship_id", nullable = false)
     private Mentorship mentorship;
 
     @Column(nullable = false)
-    private LocalDateTime scheduledTime;
-
-    @Column(nullable = false)
-    private int durationMinutes;
-
-    @Column(nullable = false)
-    private String status;
+    private String title;
 
     @Column(columnDefinition = "TEXT")
-    private String notes;
+    private String description;
 
-    private String meetingLink;
+    @Column(nullable = false)
+    private LocalDate targetDate;
 
-    @CreationTimestamp
+    private String status;
+
+    @CreatedDate
     @Column(updatable = false)
     private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
 }

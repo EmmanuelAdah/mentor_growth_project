@@ -41,11 +41,8 @@ spring:
       max-file-size: 10MB
       max-request-size: 10MB
 
-  rabbitmq:
-    username: ${RABBITMQ_USERNAME}
-    password: ${RABBITMQ_PASSWORD}
-    port: ${RABBITMQ_PORT}
-    host: ${RABBITMQ_HOST}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
 
 management:
   endpoints:
@@ -57,13 +54,9 @@ paystack:
   apiKey: ${PAYSTACK_SECRET_KEY}
   uri: ${PAYSTACK_BASE_URI}
 
-rabbitmq:
-  exchange:
-    name: ${RABBITMQ_EXCHANGE}
-  queue:
-    name: ${RABBITMQ_QUEUE}
-  routing:
-    key: ${RABBITMQ_ROUTING_KEY}
+kafka:
+  topic:
+    notifications: ${KAFKA_TOPIC_NOTIFICATIONS:mentor.notifications}
 
 jwt:
   secret:

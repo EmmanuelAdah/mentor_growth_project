@@ -1,7 +1,6 @@
-package com.server.mentorgrowth.models;
+package com.server.mentorgrowth.entities;
 
 import com.server.mentorgrowth.enums.MentorshipStatus;
-import com.server.mentorgrowth.enums.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

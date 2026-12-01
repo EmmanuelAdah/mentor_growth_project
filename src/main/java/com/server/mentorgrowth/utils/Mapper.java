@@ -5,12 +5,12 @@ import com.server.mentorgrowth.dtos.requests.RegisterRequest;
 import com.server.mentorgrowth.dtos.response.PaymentResponse;
 import com.server.mentorgrowth.dtos.response.UserResponse;
 import com.server.mentorgrowth.enums.Role;
-import com.server.mentorgrowth.enums.User;
+import com.server.mentorgrowth.entities.User;
 import com.server.mentorgrowth.exceptions.InvalidEmailFormatException;
 import com.server.mentorgrowth.exceptions.InvalidNameFormatException;
 import com.server.mentorgrowth.exceptions.InvalidPasswordFormatException;
 import com.server.mentorgrowth.exceptions.InvalidRoleException;
-import com.server.mentorgrowth.models.*;
+import com.server.mentorgrowth.entities.*;
 import org.passay.*;
 
 import java.util.Arrays;
@@ -91,9 +91,6 @@ public class Mapper {
     }
 
     public static void validateFields(RegisterRequest request){
-        validateName(request.getFirstName());
-        validateName(request.getLastName());
-        validateEmail(request.getEmail());
         validatePassword(request.getPassword());
     }
 
@@ -110,18 +107,6 @@ public class Mapper {
         RuleResult result = validator.validate(new PasswordData(password));
         if (!result.isValid()) {
             throw new InvalidPasswordFormatException("Invalid Password: " + validator.getMessages(result));
-        }
-    }
-
-    public static void validateName(String name){
-        if (!name.matches("^[\\p{L}.'\\-]+$")){
-            throw new InvalidNameFormatException("Invalid name format");
-        }
-    }
-
-    public static void validateEmail(String email){
-        if (!email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z.-]+\\.[a-zA-Z]{2,6}$")){
-            throw new InvalidEmailFormatException("Invalid email format");
         }
     }
 }

@@ -38,11 +38,19 @@ spring:
     show-sql: false
     open-in-view: false
 
-  rabbitmq:
-    username: ${RABBITMQ_USERNAME}
-    password: ${RABBITMQ_PASSWORD}
-    port: ${RABBITMQ_PORT}
-    host: ${RABBITMQ_HOST}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:mentor-growth-notifications}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.server.mentorgrowth.dtos.requests
+        spring.json.value.default.type: com.server.mentorgrowth.dtos.requests.NotificationRequest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
   servlet:
     multipart:
@@ -63,19 +71,16 @@ jwt:
   secret:
     key: ${JWT_SECRET_KEY}
   access-token-ttl-ms: ${JWT_ACCESS_TOKEN_TTL_MS:43200000}
+  refresh-token-ttl-ms: ${JWT_ACCESS_TOKEN_TTL_MS:604800000}
 
 cloudinary:
   cloud-name: ${CLOUDINARY_NAME}
   api-key: ${CLOUDINARY_API_KEY}
   api-secret: ${CLOUDINARY_API_SECRET}
 
-rabbitmq:
-  exchange:
-    name: ${RABBITMQ_EXCHANGE}
-  queue:
-    name: ${RABBITMQ_QUEUE}
-  routing:
-    key: ${RABBITMQ_ROUTING_KEY}
+kafka:
+  topic:
+    notifications: ${KAFKA_TOPIC_NOTIFICATIONS:mentor.notifications}
 
 google:
   credentials: ${GOOGLE_APPLICATION_CREDENTIALS}

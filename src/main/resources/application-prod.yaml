@@ -40,11 +40,8 @@ spring:
             scope: profile, email
             redirect-uri: ${GOOGLE_OAUTH_REDIRECT_URL}
 
-  rabbitmq:
-    username: ${RABBITMQ_USERNAME}
-    password: ${RABBITMQ_PASSWORD}
-    port: ${RABBITMQ_PORT:5672}
-    host: ${RABBITMQ_HOST}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
 
 management:
   endpoints:
@@ -52,13 +49,9 @@ management:
       exposure:
         include: health
 
-rabbitmq:
-  exchange:
-    name: ${RABBITMQ_EXCHANGE}
-  queue:
-    name: ${RABBITMQ_QUEUE}
-  routing:
-    key: ${RABBITMQ_ROUTING_KEY}
+kafka:
+  topic:
+    notifications: ${KAFKA_TOPIC_NOTIFICATIONS:mentor.notifications}
 
 paystack:
   apiKey: ${PAYSTACK_SECRET_KEY}

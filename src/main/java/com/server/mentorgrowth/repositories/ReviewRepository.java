@@ -1,6 +1,6 @@
 package com.server.mentorgrowth.repositories;
 
-import com.server.mentorgrowth.models.Review;
+import com.server.mentorgrowth.entities.Review;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
